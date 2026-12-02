@@ -1,0 +1,109 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-access-token"
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/lib/Support/UnicodeNameToCodepointGenerated\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''TUNAVUNAHSOLVYORISOKASOI YWA[A-Z]+NSHTAVIDARIFYSELAWAETUSA|KPIPMUNKRIEENR[A-Z0-9]+-VAS1 YOORACHYPOLI''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^flang/lib/Optimizer/HLFIR/Transforms/PropagateFortranVariableAttributes\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''^#define GEN_PASS_DEF_PROPAGATEFORTRAN[A-Z]+IBUTES\s*$''']
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^clang/test/CodeGenCXX/microsoft-abi-virtual-inheritance\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''-Wno-inaccessible-base -triple=x86_64-pc-win[0-9]+ -emit-llvm''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^clang/test/InterfaceStubs/class-template-specialization\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''// CHECK-TAPI-NOT: _ZNK[0-9]+n[0-9]+SIiEclEv''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/lib/Analysis/BasicAliasAnalysis\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''APInt (?:GEP[12]BaseOffset(?:Min)?|OffsetHi|OffsetLo) = DecompGEP[12]\.(?:StructOffset|Offset)\b''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/include/llvm/IR/IntrinsicsAArch64\.td$''',
+]
+regexTarget = "line"
+regexes = ['''def int_aarch64_crypto_sm4ekey\s+: Crypto_SM[0-9]_[0-9]Vector_Intrinsic;''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/unittests/Analysis/Inputs/ir2native_x86_64_model/saved_model\.pbtxt$''',
+]
+regexTarget = "line"
+regexes = ['''key: "AssignVariableOp_[1-7]"''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/lib/Target/AMDGPU/SIInstrInfo\.td$''',
+]
+regexTarget = "line"
+regexes = ['''let PrimaryKeyName = "getMFMA_F[0-9]+F[0-9]+F[0-9]+_InstWithNumRegs"''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^clang/docs/ReleaseNotes\.rst$''',
+]
+regexTarget = "line"
+regexes = ['''switch back to old API behavior with flag: `*-fclang-abi-compat=[0-9]+\.[0-9]+''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^llvm/unittests/Support/VirtualFileSystemTest\.cpp$''',
+]
+regexTarget = "line"
+regexes = ['''uint64_t (?:Updated)?ValidityToken = 0x[0-9a-fA-F]{16};''']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^libcxx/include/__algorithm/find_end\.h$''',
+  '''^libcxx/include/__algorithm/is_permutation\.h$''',
+  '''^libcxx/include/__algorithm/make_heap\.h$''',
+  '''^libcxx/include/__algorithm/nth_element\.h$''',
+  '''^libcxx/include/__algorithm/partial_sort\.h$''',
+  '''^libcxx/include/__algorithm/partial_sort_copy\.h$''',
+  '''^libcxx/include/__algorithm/push_heap\.h$''',
+  '''^libcxx/include/__algorithm/rotate\.h$''',
+  '''^libcxx/include/__algorithm/search\.h$''',
+  '''^libcxx/include/__algorithm/shuffle\.h$''',
+  '''^libcxx/include/__algorithm/sift_down\.h$''',
+  '''^libcxx/include/__algorithm/sort_heap\.h$''',
+  '''^libcxx/include/algorithm$''',
+  '''^libcxx/include/functional$''',
+]
+regexTarget = "match"
+regexes = ['''AccessIterator2?>\s+_LIBCPP_(?:CONSTEXPR_AFTER|DEPRECATED_IN)_CXX(?:11|14|17)\b''']
