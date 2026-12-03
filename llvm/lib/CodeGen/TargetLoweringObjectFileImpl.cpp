@@ -196,6 +196,14 @@ void TargetLoweringObjectFileELF::Initialize(MCContext &Ctx,
                         : dwarf::DW_EH_PE_sdata8);
     PersonalityEncoding = LSDAEncoding | dwarf::DW_EH_PE_indirect;
     TTypeEncoding = LSDAEncoding | dwarf::DW_EH_PE_indirect;
+
+    if (TgtM.getTargetTriple().isOSVxWorks7r2() && !isPositionIndependent()) {
+      // Avoid DW_EH_PE_indirect in 64-bit DKMs so the kernel loader resolves
+      // exception symbols locally rather than to a previously loaded DKM.
+      PersonalityEncoding = dwarf::DW_EH_PE_absptr;
+      LSDAEncoding = dwarf::DW_EH_PE_absptr;
+      TTypeEncoding = dwarf::DW_EH_PE_absptr;
+    }
     break;
   case Triple::lanai:
     LSDAEncoding = dwarf::DW_EH_PE_absptr;
